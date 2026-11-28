@@ -1,3 +1,4 @@
+
 package com.klu.notification.controller;
 
 import java.util.List;
@@ -18,6 +19,7 @@ public class NotificationController {
         this.notificationService = notificationService;
     }
 
+    // CREATE
     @PostMapping
     public ResponseEntity<Notification> createNotification(
             @RequestBody Notification notification) {
@@ -25,12 +27,14 @@ public class NotificationController {
                 notificationService.createNotification(notification));
     }
 
+    // READ ALL
     @GetMapping
     public ResponseEntity<List<Notification>> getAllNotifications() {
         return ResponseEntity.ok(
                 notificationService.getAllNotifications());
     }
 
+    // READ ONE
     @GetMapping("/{id}")
     public ResponseEntity<Notification> getNotificationById(
             @PathVariable Long id) {
@@ -38,11 +42,21 @@ public class NotificationController {
                 notificationService.getNotificationById(id));
     }
 
+    // UPDATE STATUS
     @PutMapping("/{id}/status")
     public ResponseEntity<Notification> updateStatus(
             @PathVariable Long id,
             @RequestParam String status) {
         return ResponseEntity.ok(
                 notificationService.updateStatus(id, status));
+    }
+
+    // DELETE
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteNotification(
+            @PathVariable Long id) {
+        notificationService.deleteNotification(id);
+        return ResponseEntity.ok(
+                "Notification deleted successfully");
     }
 }

@@ -16,6 +16,8 @@ public class Assignment {
 
     private Long complaintId;
 
+    private Long userId;
+
     private String assignedTo;
 
     private String department;
@@ -25,9 +27,11 @@ public class Assignment {
     public Assignment() {
     }
 
-    public Assignment(Long complaintId, String assignedTo,
-                      String department, String status) {
+    public Assignment(Long complaintId, Long userId,
+                      String assignedTo, String department,
+                      String status) {
         this.complaintId = complaintId;
+        this.userId = userId;
         this.assignedTo = assignedTo;
         this.department = department;
         this.status = status;
@@ -47,6 +51,14 @@ public class Assignment {
 
     public void setComplaintId(Long complaintId) {
         this.complaintId = complaintId;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 
     public String getAssignedTo() {
