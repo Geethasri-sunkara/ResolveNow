@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResolveNow | Service Desk</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">R</span>
+      <div>
+        <strong>ResolveNow</strong>
+        <small>Enterprise Service Desk</small>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <span id="userBadge" class="user-badge">Not logged in</span>
+      <button id="logoutBtn" class="btn btn-ghost hidden">Log out</button>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- LOGIN AND REGISTRATION -->
+    <section id="authPanel" class="auth-layout">
+
+      <div class="hero">
+        <p class="eyebrow">ISSUE ESCALATION PLATFORM</p>
+
+        <h1>
+          Every issue.<br>
+          <span>One clear resolution.</span>
+        </h1>
+
+        <p class="hero-copy">
+          Raise complaints, follow assignments, and track service updates from one place.
+        </p>
+
+        <div class="hero-points">
+          <span>✓ Secure sign-in</span>
+          <span>✓ Department assignment</span>
+          <span>✓ Status notifications</span>
+        </div>
+      </div>
+
+      <div class="auth-card">
+
+        <div class="tabs">
+          <button class="tab active" data-auth="login">Login</button>
+          <button class="tab" data-auth="register">Create account</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <h2>Welcome back</h2>
+          <p class="muted">Sign in to manage your service requests.</p>
+
+          <label>
+            Username
+            <input id="loginUsername" required autocomplete="username"
+              placeholder="Enter username" />
+          </label>
+
+          <label>
+            Password
+            <input id="loginPassword" type="password" required
+              autocomplete="current-password"
+              placeholder="Enter password" />
+          </label>
+
+          <button class="btn btn-primary full" type="submit">
+            Sign in
+          </button>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+          <h2>Create account</h2>
+          <p class="muted">Register to raise and track complaints.</p>
+
+          <label>
+            Username
+            <input id="registerUsername" required
+              placeholder="Choose a username" />
+          </label>
+
+          <label>
+            Email
+            <input id="registerEmail" type="email" required
+              placeholder="name@example.com" />
+          </label>
+
+          <label>
+            Password
+            <input id="registerPassword" type="password" required
+              minlength="6" placeholder="At least 6 characters" />
+          </label>
+
+          <button class="btn btn-primary full" type="submit">
+            Create account
+          </button>
+        </form>
+
+        <div id="authMessage" class="message hidden"></div>
+
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="hidden">
+
+      <div class="welcome-row">
+        <div>
+          <p class="eyebrow">OVERVIEW</p>
+          <h1>Service desk dashboard</h1>
+          <p class="muted">
+            Track complaints from submission to resolution.
+          </p>
+        </div>
+
+        <button id="refreshBtn" class="btn btn-secondary">
+          ↻ Refresh data
+        </button>
+      </div>
+
+      <!-- STATISTICS -->
+      <div class="stats">
+
+        <article class="stat-card">
+          <span class="stat-icon blue">▤</span>
+          <div>
+            <small>Total complaints</small>
+            <strong id="totalComplaints">0</strong>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon amber">◷</span>
+          <div>
+            <small>Open / in progress</small>
+            <strong id="activeComplaints">0</strong>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon green">✓</span>
+          <div>
+            <small>Resolved</small>
+            <strong id="resolvedComplaints">0</strong>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon purple">♧</span>
+          <div>
+            <small>Notifications</small>
+            <strong id="notificationCount">0</strong>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- COMPLAINT AND NOTIFICATION PANELS -->
+      <div class="main-grid">
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Raise a complaint</h2>
+              <p class="muted">
+                Describe the issue so the support team can help.
+              </p>
+            </div>
+          </div>
+
+          <form id="complaintForm" class="complaint-form">
+
+            <label>
+              Issue description
+              <textarea id="complaintDescription" rows="4"
+                required minlength="5"
+                placeholder="Example: Laptop is not connecting to Wi-Fi"></textarea>
+            </label>
+
+            <button class="btn btn-primary" type="submit">
+              ＋ Submit complaint
+            </button>
+
+          </form>
+
+          <div id="complaintMessage" class="message hidden"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Recent notifications</h2>
+              <p class="muted">
+                Automatic updates from the service desk.
+              </p>
+            </div>
+
+            <button id="notificationsBtn" class="text-btn">
+              View all
+            </button>
+          </div>
+
+          <div id="notificationsList" class="notification-list">
+            <div class="empty">
+              Sign in and refresh to view notifications.
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- MY SERVICE REQUESTS -->
+      <section class="panel table-panel">
+
+        <div class="panel-heading">
+          <div>
+            <h2>My service requests</h2>
+            <p class="muted">
+              Your complaint status and assigned department.
+            </p>
+          </div>
+
+          <!-- SEARCH AND STATUS FILTER -->
+          <div class="table-filters">
+
+            <input
+              id="searchComplaints"
+              class="search"
+              type="search"
+              placeholder="Search complaints..."
+            />
+
+            <select id="statusFilter" class="search status-filter">
+              <option value="ALL">All statuses</option>
+              <option value="OPEN">Open</option>
+              <option value="IN_PROGRESS">In Progress</option>
+              <option value="RESOLVED">Resolved</option>
+              <option value="CLOSED">Closed</option>
+            </select>
+
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Assignment</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="complaintsTable">
+              <tr>
+                <td colspan="5" class="empty">
+                  No complaints loaded yet.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- ASSIGNMENTS -->
+      <section class="panel table-panel">
+
+        <div class="panel-heading">
+          <div>
+            <h2>Assignments</h2>
+            <p class="muted">
+              Department and support team handling each complaint.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Assignment ID</th>
+                <th>Complaint ID</th>
+                <th>Assigned to</th>
+                <th>Department</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody id="assignmentsTable">
+              <tr>
+                <td colspan="5" class="empty">
+                  No assignments loaded yet.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <p class="footnote">
+        ResolveNow · Microservices-based Issue Escalation & Service Desk Management System
+      </p>
+
+    </section>
+
+    <div id="globalMessage" class="toast hidden" role="status"></div>
+
+  </main>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
